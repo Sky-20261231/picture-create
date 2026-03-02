@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky图片字幕生成器</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+  <h1>Sky图片字幕生成器</h1>
+  <div class="layout">
+    <div class="controls">
+      <div class="field">
+        <label for="file">选择文件</label>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/jpg,image/webp">
+        <div id="filename" class="filename"></div>
+      </div>
+      <div class="row">
+        <div class="field small">
+          <label for="lineHeight">字幕高度(px)</label>
+          <input id="lineHeight" type="number" min="20" max="200" value="40">
+        </div>
+        <div class="field small">
+          <label for="fontSize">字体大小(px)</label>
+          <input id="fontSize" type="number" min="12" max="120" value="20">
+        </div>
+        <div class="field small">
+          <label for="fontColor">字体颜色</label>
+          <div class="color-picker">
+            <input id="fontColor" type="color" value="#ffffff">
+            <div class="color-inline" id="fontColorInline"></div>
+          </div>
+        </div>
+        <div class="field small">
+          <label for="strokeColor">轮廓颜色</label>
+          <div class="color-picker">
+            <input id="strokeColor" type="color" value="#000000">
+            <div class="color-inline" id="strokeColorInline"></div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field small">
+          <label for="fontFamily">字体</label>
+          <select id="fontFamily">
+            <option value="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif">系统无衬线（默认）</option>
+            <option value="Microsoft YaHei,PingFang SC,Noto Sans SC,Arial,Helvetica,sans-serif">雅黑/苹方/思源黑体</option>
+            <option value="SimHei,Heiti SC,Arial,Helvetica,sans-serif">黑体（SimHei）</option>
+            <option value="SimSun,Songti SC,NSimSun,PMingLiU,STSong,serif">宋体/宋体系</option>
+            <option value="KaiTi,KaiTi SC,STKaiti,serif">楷体</option>
+            <option value="Arial,Helvetica,sans-serif">Arial</option>
+            <option value="Times New Roman,Times,serif">Times New Roman</option>
+            <option value="Courier New,Courier,monospace">等宽（Courier New）</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="text">字幕文本</label>
+        <textarea id="text" rows="8" placeholder="每行一条字幕，将显示在底部从下往上排列"></textarea>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="actions">
+        <button id="generate" class="primary" disabled>生成字幕图</button>
+        <button id="save" disabled>保存图片</button>
+      </div>
+      <div class="message" id="message"></div>
+    </div>
+    <div class="preview">
+      <div class="preview-wrap">
+        <canvas id="canvas"></canvas>
+      </div>
+      <div id="dims" class="dims"></div>
+    </div>
+  </div>
+  <div class="footer">Sky 图片字幕生成器</div>
+</div>
+<script src="./app.js"></script>
+<script src="./override.js"></script>
+</body>
+</html>
